@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#27634f">
+  <title>Mini Games Yola | Jelajah Budaya Sumatera Utara</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="floating-decor decor-one">✿</div>
+  <div class="floating-decor decor-two">✦</div>
+
+  <header class="topbar">
+    <a class="brand" href="#" id="brandHome">
+      <span class="brand-mark">🌺</span>
+      <span>Mini Games <b>Yola</b></span>
+    </a>
+
+    <div class="score-chip">
+      ⭐ Skor <strong id="totalScore">0</strong>
+    </div>
+  </header>
+
+  <main class="container">
+
+  <div class="floating-decor decor-one">✿</div>
+  <div class="floating-decor decor-two">✦</div>
+
+
+  <main class="container">
+
+    <section id="homeScreen" class="screen active">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">🌈 BELAJAR SAMBIL BERMAIN</span>
+          <h1>Yuk, Jelajahi Budaya <span>Sumatera Utara!</span></h1>
+          <p>Kenali berbagai suku, pakaian adat, kesenian, dan budaya Sumatera Utara lewat tiga permainan seru. Siap untuk berpetualang?</p>
+          <button class="btn btn-primary btn-large" id="startBtn">Mulai Bermain <span>➜</span></button>
+          <div class="hero-note">🎈 Seru • Edukatif • Mudah dimainkan</div>
+        </div>
+
+        <div class="hero-picture" aria-label="Ilustrasi budaya Sumatera Utara">
+          <div class="sunny"></div>
+          <div class="hero-tile tile-one"><img src="images/ulos.jpg" alt="Kain ulos"><span>Kain Ulos</span></div>
+          <div class="hero-tile tile-two"><img src="images/gordang-sambilan.jpg" alt="Gordang Sambilan"><span>Alat Musik</span></div>
+          <div class="hero-tile tile-three"><img src="images/lompat-batu-nias.jpg" alt="Tradisi lompat batu Nias"><span>Tradisi Nias</span></div>
+          <span class="hero-flower">🌼</span>
+        </div>
+      </div>
+
+      <div class="section-title">
+        <span class="eyebrow">PILIH PETUALANGANMU</span>
+        <h2>3 Mini Games Menarik</h2>
+      </div>
+
+      <div class="preview-grid">
+        <article class="preview-card">
+          <div class="preview-icon orange">🧩</div>
+          <h3>Pasangkan Suku</h3>
+          <p>Lihat gambar dan petunjuk, lalu tebak nama sukunya.</p>
+        </article>
+
+        <article class="preview-card">
+          <div class="preview-icon purple">🃏</div>
+          <h3>Memory Card</h3>
+          <p>Ingat gambar dan temukan pasangannya.</p>
+        </article>
+
+        <article class="preview-card">
+          <div class="preview-icon green">✏️</div>
+          <h3>Teka-Teki Silang</h3>
+          <p>Isi kotak mendatar dan menurun.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="menuScreen" class="screen">
+      <button class="back-btn" data-go="homeScreen">← Kembali</button>
+
+      <div class="page-title">
+        <span class="eyebrow">PILIH PERMAINAN</span>
+        <h1>Petualangan Budaya Dimulai! 🚀</h1>
+        <p>Pilih salah satu permainan di bawah ini.</p>
+      </div>
+
+      <div class="menu-grid">
+        <button class="menu-card" data-game="match">
+          <span class="menu-emoji">🧩</span>
+          <b>GAME 1</b>
+          <strong>Aku Suku Apa?</strong>
+          <small>9 pasangan gambar</small>
+          <span class="menu-arrow">Mainkan ➜</span>
+        </button>
+
+        <button class="menu-card" data-game="memory">
+          <span class="menu-emoji">🃏</span>
+          <b>GAME 2</b>
+          <strong>Memory Card Budaya</strong>
+          <small>6 pasangan kartu</small>
+          <span class="menu-arrow">Mainkan ➜</span>
+        </button>
+
+        <button class="menu-card" data-game="crossword">
+          <span class="menu-emoji">✏️</span>
+          <b>GAME 3</b>
+          <strong>Teka-Teki Silang</strong>
+          <small>6 pertanyaan budaya</small>
+          <span class="menu-arrow">Mainkan ➜</span>
+        </button>
+      </div>
+
+      <div class="encourage">🌟 Kumpulkan poin sebanyak-banyaknya. Kamu pasti bisa!</div>
+    </section>
+
+    <section id="matchScreen" class="screen game-screen">
+      <button class="back-btn" data-go="menuScreen">← Menu permainan</button>
+
+      <div class="game-heading">
+        <div>
+          <span class="eyebrow">GAME 1 DARI 3</span>
+          <h1>Aku Suku Apa? 🧩</h1>
+          <p>Perhatikan gambar dan petunjuknya. Pilih nama suku yang tepat!</p>
+        </div>
+        <div class="game-bubble">🎯 Ayo Cocokkan!</div>
+      </div>
+
+      <div class="progress-row">
+        <span id="matchProgress">0 dari 9 pasangan benar</span>
+        <span>⭐ <b id="matchScore">0</b> poin</span>
+      </div>
+
+      <div class="match-layout">
+        <div class="match-column">
+          <h3>🖼️ KARTU PETUNJUK: AKU SIAPA?</h3>
+          <div id="tribeCards" class="match-list"></div>
+        </div>
+
+        <div class="match-column">
+          <h3>🌺 PILIH NAMA SUKU</h3>
+          <div id="regionCards" class="match-list name-options"></div>
+        </div>
+      </div>
+
+      <p class="game-hint" id="matchHint">💡 Baca petunjuk pada gambar, lalu pilih nama suku yang sesuai.</p>
+
+      <div class="game-actions">
+        <button class="btn btn-light" id="resetMatch">↻ Ulangi</button>
+        <button class="btn btn-primary" id="matchNext" disabled>Lanjut ke Game 2 ➜</button>
+      </div>
+    </section>
+
+    <section id="memoryScreen" class="screen game-screen">
+      <button class="back-btn" data-go="menuScreen">← Menu permainan</button>
+
+      <div class="game-heading">
+        <div>
+          <span class="eyebrow">GAME 2 DARI 3</span>
+          <h1>Memory Card Budaya 🃏</h1>
+          <p>Buka dua kartu. Temukan pasangan gambar dengan nama budayanya!</p>
+        </div>
+        <div class="game-bubble">🧠 Asah Ingatan!</div>
+      </div>
+
+      <div class="progress-row">
+        <span>Pasangan: <b id="memoryPairs">0/6</b></span>
+        <span>Percobaan: <b id="memoryMoves">0</b></span>
+      </div>
+
+      <div id="memoryBoard" class="memory-board"></div>
+
+      <p class="game-hint">✨ Ingat posisi kartu yang sudah kamu buka, ya!</p>
+
+      <div class="game-actions">
+        <button class="btn btn-light" id="resetMemory">↻ Acak Ulang</button>
+        <button class="btn btn-primary" id="memoryNext" disabled>Lanjut ke Game 3 ➜</button>
+      </div>
+    </section>
+
+    <section id="crosswordScreen" class="screen game-screen">
+      <button class="back-btn" data-go="menuScreen">← Menu permainan</button>
+
+      <div class="game-heading">
+        <div>
+          <span class="eyebrow">GAME 3 DARI 3</span>
+          <h1>Teka-Teki Silang Budaya ✏️</h1>
+          <p>Isi huruf pada kotak-kotak sesuai petunjuk mendatar dan menurun.</p>
+        </div>
+        <div class="game-bubble">🔎 Cari Jawaban!</div>
+      </div>
+
+      <div class="crossword-layout">
+        <div class="crossword-board-wrap">
+          <div class="board-heading">
+            <span>🧩 PAPAN TTS</span>
+            <span id="crosswordProgress">0/6 benar</span>
+          </div>
+
+          <div id="crosswordGrid" class="crossword-grid" aria-label="Papan teka-teki silang"></div>
+
+          <p class="grid-tip">Klik kotak bernomor untuk mulai mengisi jawaban.</p>
+        </div>
+
+        <div class="clue-panel">
+          <div class="clue-group">
+            <h3>➡️ MENDATAR</h3>
+            <ol id="acrossClues"></ol>
+          </div>
+
+          <div class="clue-group">
+            <h3>⬇️ MENURUN</h3>
+            <ol id="downClues"></ol>
+          </div>
+
+          <div class="clue-actions">
+            <button class="btn btn-light" id="clearCrossword">Hapus Jawaban</button>
+            <button class="btn btn-primary" id="checkCrossword">Periksa Jawaban ✓</button>
+          </div>
+
+          <p id="crosswordFeedback" class="feedback" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="game-actions final-actions">
+        <button class="btn btn-primary" id="finishBtn" disabled>Lihat Hasil Akhir 🏆</button>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="screen">
+      <div class="result-card">
+        <div class="result-stars">⭐ 🌟 ⭐</div>
+        <div class="result-emoji">🏆</div>
+        <span class="eyebrow">PETUALANGAN SELESAI</span>
+        <h1>Hebat Sekali, Juara Budaya! 🎉</h1>
+        <p>Kamu sudah menyelesaikan tiga mini games dan belajar tentang budaya Sumatera Utara.</p>
+
+        <div class="final-score">
+          <span>Total skor kamu</span>
+          <strong id="finalScore">0</strong>
+          <small>poin</small>
+        </div>
+
+        <button class="btn btn-primary btn-large" id="playAgain">Main Lagi 🔄</button>
+        <button class="text-btn" data-go="homeScreen">Kembali ke Beranda</button>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer>🌺 Mini Games Yola · Belajar Budaya Sumatera Utara</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
